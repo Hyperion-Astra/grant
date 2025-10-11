@@ -1,0 +1,86 @@
+.contact-page {
+  background: #fff;
+}
+
+/* Banner section */
+.contact-banner {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  padding: 120px 5%;
+  text-align: center;
+}
+
+.contact-banner .overlay {
+  background: rgba(0, 0, 0, 0.55);
+  padding: 100px 5%;
+  border-radius: 12px;
+}
+
+.contact-banner h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.contact-banner p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Cards section */
+.contact-cards {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2rem;
+  padding: 80px 5% 100px;
+  flex-wrap: wrap;
+}
+
+.contact-card {
+  background: #f8f9fc;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+  padding: 40px 30px;
+  text-align: center;
+  flex: 1;
+  min-width: 260px;
+  max-width: 320px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.contact-icon {
+  font-size: 2rem;
+  color: #004aad; /* Deep blue */
+  margin-bottom: 1rem;
+}
+
+.contact-card h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #000;
+}
+
+.contact-desc {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.contact-info {
+  font-size: 1rem;
+  color: #000;
+  font-weight: 500;
+}

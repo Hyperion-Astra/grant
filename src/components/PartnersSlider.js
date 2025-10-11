@@ -1,11 +1,11 @@
 import React from "react";
 import "./PartnersSlider.css";
 
-import logo1 from "../assets/imf.png";
-import logo2 from "../assets/unicef.png";
-import logo3 from "../assets/worldbank.png";
-import logo4 from "../assets/eu.png";
-import logo5 from "../assets/adb.png";
+import logo1 from "../assets/imf.jfif";
+import logo2 from "../assets/unicef.jfif";
+import logo3 from "../assets/world-bank.jfif";
+import logo4 from "../assets/eu.jfif";
+import logo5 from "../assets/adb.jfif";
 
 
 const PartnersSlider = () => {

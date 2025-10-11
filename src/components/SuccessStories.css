@@ -1,0 +1,83 @@
+.success-section {
+  background: #fff;
+  padding: 5rem 2rem;
+  text-align: center;
+  color: #111;
+}
+
+.success-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.success-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 0.5rem;
+}
+
+.success-subtext {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 3rem;
+}
+
+.testimonial-card {
+  background: #f8f9fc;
+  padding: 2rem 1.5rem;
+  border-radius: 16px;
+  max-width: 700px;
+  margin: 0 auto;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.05);
+}
+
+.testimonial-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+.testimonial-stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.testimonial-text {
+  font-style: italic;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.testimonial-name {
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 0.25rem;
+}
+
+.testimonial-role {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.testimonial-role span {
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+/* Swiper navigation buttons */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #1e3a8a;
+  transition: color 0.3s ease;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  color: #0f256b;
+}

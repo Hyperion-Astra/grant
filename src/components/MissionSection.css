@@ -54,3 +54,12 @@
   font-size: 0.95rem;
   color: #444;
 }
+/* Flip layout for second section */
+.reverse-layout {
+  flex-direction: row-reverse;
+}
+
+/* Remove gray background for About page */
+.mission-section {
+  background-color: #fff;
+}

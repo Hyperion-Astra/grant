@@ -1,8 +1,8 @@
 import React from "react";
 import "./GrantsSection.css";
-import img1 from "../assets/grant1.jpg";
-import img2 from "../assets/grant2.jpg";
-import img3 from "../assets/grant3.jpg";
+import img1 from "../assets/grant1.webp";
+import img2 from "../assets/grant2.webp";
+import img3 from "../assets/grant3.webp";
 
 const GrantsSection = () => {
   const grants = [

@@ -1,0 +1,115 @@
+/* Footer that matches the screenshot (dark black area, centered nav, socials at right) */
+
+.site-footer {
+  background: #000; /* solid black like screenshot */
+  color: #ddd;
+  padding: 28px 20px 14px;
+  font-size: 15px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr auto 220px; /* left empty, center nav, right socials */
+  align-items: center;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/* center nav */
+.footer-nav {
+  display: flex;
+  gap: 28px;
+  justify-self: center;
+  align-items: center;
+}
+
+.footer-nav a {
+  color: #ddd;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  transition: color 0.18s;
+}
+
+.footer-nav a:hover {
+  color: #ffffff;
+}
+
+/* socials on right */
+.footer-socials {
+  justify-self: end;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.social-link {
+  color: #ddd;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.18s;
+}
+
+.social-link:hover {
+  color: #1e90ff;
+}
+
+/* subtle separator line under top area (thin) */
+.footer-sep {
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* bottom area */
+.footer-bottom {
+  max-width: 1100px;
+  margin: 18px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  color: #bdbdbd;
+  font-size: 0.95rem;
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+/* bottom links */
+.bottom-links {
+  display: flex;
+  gap: 18px;
+}
+
+.bottom-links a {
+  color: #bdbdbd;
+  text-decoration: none;
+  transition: color 0.18s;
+}
+
+.bottom-links a:hover {
+  color: #fff;
+}
+
+/* responsive */
+@media (max-width: 880px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .footer-socials {
+    justify-self: center;
+    margin-top: 12px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bottom-links {
+    justify-content: center;
+  }
+}
