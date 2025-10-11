@@ -1,5 +1,6 @@
 import React from "react";
 import "./Partners.css";
+import PartnersSlider from "../components/PartnersSlider";
 
 const Partners = () => {
   return (
@@ -21,6 +22,7 @@ const Partners = () => {
           </p>
         </div>
       </div>
+      <PartnersSlider />
     </section>
   );
 };
