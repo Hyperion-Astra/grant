@@ -5,6 +5,9 @@ import grantImg from "../assets/grant-page1.webp";
 import img1 from "../assets/grant1.webp";
 import img2 from "../assets/grant2.webp";
 import img3 from "../assets/grant3.webp";
+import img4 from "../assets/grant4.jfif"; // new card images
+import img5 from "../assets/grant5.jfif";
+import img6 from "../assets/grant6.jfif";
 
 function Grants() {
   const navigate = useNavigate();
@@ -29,10 +32,26 @@ function Grants() {
       text: "These grants are designed to support innovative startups and small businesses that contribute to economic growth, create jobs, and drive technological advancements. We prioritize projects with a clear social impact.",
       image: img3,
     },
+    {
+      title: "Healthcare & Wellness Grants",
+      text: "Supporting health-focused initiatives to improve community wellbeing, access to medical care, and mental health programs worldwide.",
+      image: img4,
+    },
+    {
+      title: "Environmental Sustainability Grants",
+      text: "Funding projects that drive sustainable practices, renewable energy adoption, and environmental conservation for a greener future.",
+      image: img5,
+    },
+    {
+      title: "Technology & Innovation Grants",
+      text: "Encouraging tech-driven solutions that foster innovation, improve infrastructure, and create scalable impact across communities.",
+      image: img6,
+    },
   ];
 
   return (
-    <div className="grants-page">
+    <div>
+      <div className="grants-page">
       {/* Section 1: Text + Image */}
       <section className="grants-section">
         <div className="grants-text">
@@ -66,7 +85,7 @@ function Grants() {
         </div>
       </section>
 
-      {/* Section 3: Grants Cards (same as GrantsSection style) */}
+      {/* Section 3: Grants Cards (with extra cards) */}
       <section className="grants-grid-section">
         <div className="grants-header">
           <h2>
@@ -91,6 +110,7 @@ function Grants() {
           ))}
         </div>
       </section>
+    </div>
     </div>
   );
 }

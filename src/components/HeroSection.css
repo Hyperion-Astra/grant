@@ -1,6 +1,6 @@
 .hero {
-  padding: 4rem 2rem;
-  background: #fff;
+  padding: 5rem 2rem;
+  background: #f9f9fb;
 }
 
 .hero-container {
@@ -14,16 +14,22 @@
 
 .hero-image img {
   width: 100%;
-  border-radius: 12px;
+  border-radius: 16px;
   object-fit: cover;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s;
+}
+
+.hero-image img:hover {
+  transform: scale(1.03);
 }
 
 .hero-content h1 {
-  font-size: 2.8rem;
+  font-size: 3rem;
   font-weight: 700;
   color: #111;
   line-height: 1.2;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.8rem;
 }
 
 .highlight {
@@ -31,38 +37,41 @@
 }
 
 .hero-content p {
-  font-size: 1.05rem;
-  color: #444;
-  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 2.5rem;
   line-height: 1.6;
 }
 
 .hero-buttons {
   display: flex;
-  gap: 1rem;
+  gap: 1.2rem;
+  flex-wrap: wrap;
 }
 
 .primary-btn {
   background: #4c5cff;
   color: #fff;
   border: none;
-  padding: 0.8rem 1.6rem;
-  border-radius: 25px;
+  padding: 0.9rem 1.8rem;
+  border-radius: 30px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s;
+  box-shadow: 0 6px 16px rgba(76, 92, 255, 0.35);
 }
 
 .primary-btn:hover {
   background: #3b4bdc;
+  transform: translateY(-2px);
 }
 
 .outline-btn {
   border: 2px solid #4c5cff;
   color: #4c5cff;
   background: transparent;
-  padding: 0.8rem 1.6rem;
-  border-radius: 25px;
+  padding: 0.9rem 1.8rem;
+  border-radius: 30px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
@@ -71,6 +80,7 @@
 .outline-btn:hover {
   background: #4c5cff;
   color: #fff;
+  transform: translateY(-2px);
 }
 
 /* Responsive */
@@ -90,5 +100,19 @@
 
   .hero-content h1 {
     font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero {
+    padding: 4rem 1rem;
+  }
+
+  .hero-content h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
   }
 }

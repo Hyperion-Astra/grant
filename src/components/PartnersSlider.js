@@ -7,12 +7,11 @@ import logo3 from "../assets/world-bank.jfif";
 import logo4 from "../assets/eu.jfif";
 import logo5 from "../assets/adb.jfif";
 
-
 const PartnersSlider = () => {
   const logos = [logo1, logo2, logo3, logo4, logo5];
 
   return (
-    <section className="partners-slider">
+    <section className="partners-slider" data-aos="fade-up">
       <h2 className="partners-title">Our Collaborative Partners</h2>
       <div className="slider">
         <div className="slide-track">

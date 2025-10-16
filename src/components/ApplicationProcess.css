@@ -1,6 +1,6 @@
 .application-section {
   background: #f8f9fc;
-  padding: 5rem 2rem;
+  padding: 6rem 2rem;
   text-align: center;
   color: #111;
 }
@@ -11,16 +11,16 @@
 }
 
 .application-title {
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 700;
-  margin-bottom: 2rem;
-  color: #1e3a8a;
+  margin-bottom: 2.5rem;
+  color: #4c5cff;
 }
 
 .application-list {
   list-style: none;
   padding: 0;
-  margin: 0 auto 2rem auto;
+  margin: 0 auto 2.5rem auto;
   text-align: left;
   max-width: 700px;
 }
@@ -28,13 +28,23 @@
 .application-list li {
   display: flex;
   align-items: flex-start;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.5rem;
   font-size: 1rem;
   color: #333;
+  background: #fff;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.application-list li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
 .icon {
-  color: #1e3a8a;
+  color: #4c5cff;
   margin-right: 0.75rem;
   margin-top: 0.2rem;
   flex-shrink: 0;
@@ -46,4 +56,30 @@
   line-height: 1.6;
   max-width: 750px;
   margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .application-title {
+    font-size: 1.8rem;
+  }
+
+  .application-list li {
+    font-size: 0.95rem;
+    padding: 0.9rem 1rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .application-section {
+    padding: 4rem 1rem;
+  }
+
+  .application-title {
+    font-size: 1.6rem;
+  }
+
+  .application-list li {
+    font-size: 0.9rem;
+  }
 }

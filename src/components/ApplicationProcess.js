@@ -13,12 +13,16 @@ const ApplicationProcess = () => {
 
   return (
     <section className="application-section">
-      <div className="application-container">
+      <div className="application-container" data-aos="fade-up">
         <h2 className="application-title">Application Process</h2>
         <ul className="application-list">
           {steps.map((step, index) => (
-            <li key={index}>
-              <CheckCircle className="icon" />
+            <li
+              key={index}
+              data-aos="fade-right"
+              data-aos-delay={index * 150}
+            >
+              <CheckCircle className="icon" size={24} />
               <span>{step}</span>
             </li>
           ))}

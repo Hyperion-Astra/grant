@@ -5,7 +5,8 @@ import bannerImage from "../assets/grant-page1.webp"; // replace with your image
 
 const Contact = () => {
   return (
-    <div className="contact-page">
+    <div>
+      <div className="contact-page">
       {/* Banner Section */}
       <section
         className="contact-banner"
@@ -29,16 +30,16 @@ const Contact = () => {
             Send us an email for general inquiries, partnership opportunities, or
             feedback.
           </p>
-          <p className="contact-info">support@globalrelief.org</p>
+          <p className="contact-info">support@globalreliefgrant.org</p>
         </div>
 
         <div className="contact-card">
           <FaPhoneAlt className="contact-icon" />
           <h3>Call Us</h3>
           <p className="contact-desc">
-            Speak directly with our team for faster responses and assistance.
+            Speak directly with our whatsapp team for fast responses and assistance.
           </p>
-          <p className="contact-info">+1 (800) 555-0199</p>
+          <p className="contact-info">+1 (825) 462-2061</p>
         </div>
 
         <div className="contact-card">
@@ -47,9 +48,10 @@ const Contact = () => {
           <p className="contact-desc">
             Stop by our local office to discuss projects, funding, or collaborations.
           </p>
-          <p className="contact-info">123 Global Relief Avenue, Lagos, Nigeria</p>
+          <p className="contact-info">1900 Pennsylvania Ave NW, Washington, DC, 20431</p>
         </div>
       </section>
+    </div>
     </div>
   );
 };

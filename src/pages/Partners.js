@@ -4,7 +4,8 @@ import PartnersSlider from "../components/PartnersSlider";
 
 const Partners = () => {
   return (
-    <section className="partners-section">
+    <div>
+      <section className="partners-section">
       <div className="partners-container">
         <div className="partners-header">
           <h2>Our Partners</h2>
@@ -24,6 +25,7 @@ const Partners = () => {
       </div>
       <PartnersSlider />
     </section>
+    </div>
   );
 };
 

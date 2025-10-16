@@ -1,40 +1,57 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react"; // add useEffect
+import { Link } from "react-router-dom";
 import "./Navbar.css";
-import { Menu, X } from "lucide-react"; // npm install lucide-react
+import { Menu, X } from "lucide-react";
+import logoImg from "../assets/logo.png";
+
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
 
+  // 🧩 Disable body scroll when menu is open
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+  }, [menuOpen]);
+
   return (
     <>
-      <header className="navbar">
+      {menuOpen && <div className="overlay" onClick={closeMenu}></div>}
+
+      <header className="navbar" data-aos="fade-down">
         <div className="nav-container">
-          <div className="logo">GlobalRelief</div>
+          <div className="logo">
+            <Link to="/" onClick={closeMenu}>
+          <img src={logoImg} alt="Global Relief Mission" />
+            </Link>
+          </div>
 
           <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
-            <a href="#about" onClick={closeMenu}>About Us</a>
-            <a href="#grants" onClick={closeMenu}>Grants</a>
-            <a href="#partners" onClick={closeMenu}>Partners</a>
-            <a href="#contact" onClick={closeMenu}>Contact</a>
+            <Link to="/about" onClick={closeMenu}>About Us</Link>
+            <Link to="/grants" onClick={closeMenu}>Grants</Link>
+            <Link to="/partners" onClick={closeMenu}>Partners</Link>
+            <Link to="/contact" onClick={closeMenu}>Contact</Link>
           </nav>
 
           <div className="nav-actions">
-            <button className="get-started-btn desktop-btn">Get Started</button>
+            <Link to="/login" className="get-started-btn desktop-btn">
+              Login
+            </Link>
 
             <button
               className="menu-toggle"
               onClick={() => setMenuOpen(!menuOpen)}
             >
-              {menuOpen ? <X size={26} /> : <Menu size={26} />}
+              {menuOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>
         </div>
       </header>
-
-      {/* Overlay (appears when menu is open) */}
-      {menuOpen && <div className="overlay" onClick={closeMenu}></div>}
     </>
   );
 }

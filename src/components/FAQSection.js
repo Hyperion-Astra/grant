@@ -30,7 +30,7 @@ export default function FAQSection() {
   const toggle = (i) => setActive(active === i ? null : i);
 
   return (
-    <section className="faq-section">
+    <section className="faq-section" data-aos="fade-up">
       <div className="faq-inner">
         <div className="faq-left">
           <h1 className="faq-main-title">FAQs</h1>
@@ -39,13 +39,17 @@ export default function FAQSection() {
             eligibility criteria, and fee structures to simplify your funding
             journey.
           </p>
-
           <button className="faq-contact">Contact Us</button>
         </div>
 
         <div className="faq-right">
           {faqs.map((f, i) => (
-            <div className="faq-item" key={i}>
+            <div
+              className="faq-item"
+              key={i}
+              data-aos="fade-left"
+              data-aos-delay={i * 120}
+            >
               <button
                 className={`faq-question ${active === i ? "open" : ""}`}
                 onClick={() => toggle(i)}
@@ -53,7 +57,6 @@ export default function FAQSection() {
                 aria-controls={`faq-answer-${i}`}
               >
                 <span className="faq-q-text">{f.question}</span>
-
                 <svg
                   className={`faq-chevron ${active === i ? "rotated" : ""}`}
                   width="18"

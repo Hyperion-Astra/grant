@@ -1,6 +1,6 @@
 .mission-section {
-  background-color: #f8f9fc;
-  padding: 80px 5%;
+  background-color: #f9f9fb;
+  padding: 6rem 5%;
 }
 
 .mission-container {
@@ -15,7 +15,12 @@
   width: 100%;
   max-width: 480px;
   border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s;
+}
+
+.mission-image img:hover {
+  transform: scale(1.03);
 }
 
 .mission-content {
@@ -24,42 +29,85 @@
 }
 
 .mission-content h2 {
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 700;
   margin-bottom: 1rem;
-  color: #000;
+  color: #111;
 }
 
 .mission-content p {
   font-size: 1.1rem;
   line-height: 1.7;
   color: #333;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 .mission-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1.5rem;
+  gap: 1.8rem;
+}
+
+.stat {
+  padding: 1rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.stat:hover {
+  transform: translateY(-3px);
 }
 
 .stat h3 {
-  font-size: 1.8rem;
+  font-size: 1.9rem;
   font-weight: 700;
-  color: #000;
+  color: #4c5cff;
   margin-bottom: 0.3rem;
 }
 
 .stat p {
   font-size: 0.95rem;
-  color: #444;
+  color: #555;
 }
-/* Flip layout for second section */
+
+/* Reverse layout for alternating sections */
 .reverse-layout {
   flex-direction: row-reverse;
 }
 
-/* Remove gray background for About page */
-.mission-section {
-  background-color: #fff;
+/* Responsive */
+@media (max-width: 900px) {
+  .mission-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .mission-image {
+    margin-bottom: 2rem;
+  }
+
+  .mission-stats {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .mission-section {
+    padding: 4rem 2rem;
+  }
+
+  .mission-content h2 {
+    font-size: 1.8rem;
+  }
+
+  .mission-content p {
+    font-size: 1rem;
+  }
+
+  .stat h3 {
+    font-size: 1.6rem;
+  }
 }

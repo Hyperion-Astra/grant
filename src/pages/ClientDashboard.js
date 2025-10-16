@@ -1,228 +1,191 @@
-// src/pages/ClientDashboard.js
 import React, { useState, useEffect } from "react";
 import "./ClientDashboard.css";
 import { auth, db } from "../firebase";
-import { collection, addDoc, getDocs, query, where } from "firebase/firestore";
-import { signOut } from "firebase/auth";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 
 const ClientDashboard = () => {
-  const [activeTab, setActiveTab] = useState("dashboard");
-  const [selectedGrant, setSelectedGrant] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [userGrants, setUserGrants] = useState([]);
   const [user, setUser] = useState(null);
+  const [selectedGrant, setSelectedGrant] = useState(null);
+  const [showGrantModal, setShowGrantModal] = useState(false);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [showFormModal, setShowFormModal] = useState(false);
+  const [showPendingModal, setShowPendingModal] = useState(false);
+  const [selectedOption, setSelectedOption] = useState(null);
+  const [formData, setFormData] = useState({
+    FullName: "",
+    Address: "",
+    Gender: "",
+    Age: "",
+    MaritalStatus: "",
+    PhoneNumber: "",
+    Email: "",
+    Disability: "",
+    DoYouOwnAHouseOrRentedAppartment: "",
+  });
 
-  // Simulated available grants
+  // Grant Types
   const grants = [
-    { id: 1, title: "Basic Grant", amount: "$500", fee: "$20" },
-    { id: 2, title: "Standard Grant", amount: "$1,000", fee: "$40" },
-    { id: 3, title: "Business Grant", amount: "$2,500", fee: "$100" },
-    { id: 4, title: "Enterprise Grant", amount: "$5,000", fee: "$200" },
+    { name: "Startup Empowerment Grant"},
+    { name: "Business Growth Grant"},
+    { name: "Family Support Grant"},
+    { name: "Agriculture & Farmer Grant"},
+    { name: "Healthcare Workers Grant"},
+    { name: "Education Assistance Grant"},
   ];
 
-  // Get current user
+  const options = [
+    { pay: "$500  ", get: "$22,000" },
+    { pay: "$1,000", get: "$50,000,000" },
+    { pay: "$2,000", get: "$90,000,000" },
+    { pay: "$3,000", get: "$100,000,000" },
+    { pay: "$4,000", get: "$150,000,000" },
+    { pay: "$5,000", get: "$200,000,000" },
+    { pay: "$6,000", get: "$300,000,000" },
+    { pay: "$7,000", get: "$450,000,000" },
+    { pay: "$8,000", get: "$550,000,000" },
+    { pay: "$9,200", get: "$750,000,000" },
+    { pay: "$12,000", get: "$1,000,000,000" },
+  ];
+
   useEffect(() => {
-    const unsubscribe = auth.onAuthStateChanged((currentUser) => {
-      setUser(currentUser);
-      if (currentUser) fetchUserGrants(currentUser.uid);
-    });
-    return unsubscribe;
+    const currentUser = auth.currentUser;
+    if (currentUser) {
+      setUser({
+        name: currentUser.displayName || "Client User",
+        email: currentUser.email,
+        uid: currentUser.uid,
+      });
+    }
   }, []);
 
-  // Fetch user's applied grants
-  const fetchUserGrants = async (uid) => {
-    setLoading(true);
-    try {
-      const q = query(collection(db, "grants"), where("userId", "==", uid));
-      const snapshot = await getDocs(q);
-      const data = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
-      setUserGrants(data);
-    } catch (error) {
-      console.error("Error fetching grants:", error);
-    } finally {
-      setLoading(false);
-    }
+  const handleGrantClick = (grant) => {
+    setSelectedGrant(grant);
+    setShowGrantModal(true);
   };
 
-  // Handle selecting a grant
-  const handleSelect = (grant) => {
-    setSelectedGrant(grant.id === selectedGrant ? null : grant.id);
+  const handleSelectOption = (option) => {
+    setSelectedOption(option);
+    setShowGrantModal(false);
+    setShowPaymentModal(true);
   };
 
-  // Handle submitting a grant application
-  const handleProceed = async () => {
-    if (!user || !selectedGrant) return;
-    setLoading(true);
-    const chosenGrant = grants.find((g) => g.id === selectedGrant);
-    try {
-      await addDoc(collection(db, "grants"), {
-        userId: user.uid,
-        email: user.email,
-        grantTitle: chosenGrant.title,
-        amount: chosenGrant.amount,
-        status: "Pending",
-        createdAt: new Date(),
-      });
-      alert("Grant application submitted successfully!");
-      setSelectedGrant(null);
-      fetchUserGrants(user.uid);
-    } catch (error) {
-      console.error("Error applying for grant:", error);
-      alert("Error submitting application.");
-    } finally {
-      setLoading(false);
-    }
+  const handlePaymentChoice = (choice) => {
+    setFormData({ ...formData, cashOrCheck: choice });
+    setShowPaymentModal(false);
+    setShowFormModal(true);
   };
 
-  const handleLogout = async () => {
-    await signOut(auth);
-    window.location.href = "/";
-  };
-
-  const renderContent = () => {
-    switch (activeTab) {
-      case "dashboard":
-        return (
-          <div className="dashboard-content">
-            <div className="dashboard-header">
-              <h2>Welcome, {user?.email || "Guest"}</h2>
-              <p>Select a grant to begin your application.</p>
-            </div>
-
-            <div className="grant-grid">
-              {grants.map((grant) => (
-                <div
-                  key={grant.id}
-                  className={`grant-card ${
-                    selectedGrant === grant.id ? "selected" : ""
-                  }`}
-                  onClick={() => handleSelect(grant)}
-                >
-                  <h3>{grant.title}</h3>
-                  <p className="amount">Amount: {grant.amount}</p>
-                  <p className="fee">Clearance Fee: {grant.fee}</p>
-                </div>
-              ))}
-            </div>
-
-            {selectedGrant && (
-              <div className="selected-info">
-                <p>
-                  You have selected:{" "}
-                  <strong>
-                    {grants.find((g) => g.id === selectedGrant)?.title}
-                  </strong>
-                </p>
-                <button className="proceed-btn" onClick={handleProceed}>
-                  Proceed
-                </button>
-              </div>
-            )}
-          </div>
-        );
-
-      case "myGrants":
-        return (
-          <div className="my-grants">
-            <h2>My Grants</h2>
-            {loading ? (
-              <div className="spinner"></div>
-            ) : userGrants.length === 0 ? (
-              <p>No grant applications yet.</p>
-            ) : (
-              <table className="grants-table">
-                <thead>
-                  <tr>
-                    <th>Grant</th>
-                    <th>Amount</th>
-                    <th>Status</th>
-                    <th>Date</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {userGrants.map((grant) => (
-                    <tr key={grant.id}>
-                      <td>{grant.grantTitle}</td>
-                      <td>{grant.amount}</td>
-                      <td>{grant.status}</td>
-                      <td>
-                        {new Date(
-                          grant.createdAt?.toDate
-                            ? grant.createdAt.toDate()
-                            : grant.createdAt
-                        ).toLocaleDateString()}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </div>
-        );
-
-      case "profile":
-        return (
-          <div className="profile-section">
-            <h2>My Profile</h2>
-            {user ? (
-              <div className="profile-card">
-                <p>
-                  <strong>Email:</strong> {user.email}
-                </p>
-                <p>
-                  <strong>User ID:</strong> {user.uid}
-                </p>
-              </div>
-            ) : (
-              <p>Please log in to view your profile.</p>
-            )}
-          </div>
-        );
-
-      default:
-        return null;
-    }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    await addDoc(collection(db, "grantApplications"), {
+      userId: user.uid,
+      userEmail: user.email,
+      grantType: selectedGrant.name,
+      paymentOption: selectedOption,
+      ...formData,
+      status: "pending",
+      createdAt: serverTimestamp(),
+    });
+    setShowFormModal(false);
+    setShowPendingModal(true);
   };
 
   return (
     <div className="client-dashboard">
-      {/* Sidebar */}
-      <aside className="sidebar">
-        <h2 className="logo">Relief Portal</h2>
-        <nav>
-          <ul>
-            <li
-              className={activeTab === "dashboard" ? "active" : ""}
-              onClick={() => setActiveTab("dashboard")}
-            >
-              Dashboard
-            </li>
-            <li
-              className={activeTab === "myGrants" ? "active" : ""}
-              onClick={() => setActiveTab("myGrants")}
-            >
-              My Grants
-            </li>
-            <li
-              className={activeTab === "profile" ? "active" : ""}
-              onClick={() => setActiveTab("profile")}
-            >
-              Profile
-            </li>
-          </ul>
-        </nav>
-      </aside>
+      <header className="client-header">
+        <h2>Welcome, {user?.name}</h2>
+        <p>{user?.email}</p>
+      </header>
 
-      {/* Main Content */}
-      <main className="main-content">
-        <header className="topbar">
-          <span>{user?.email}</span>
-          <button onClick={handleLogout}>Logout</button>
-        </header>
-        <div className="content-area">{renderContent()}</div>
-      </main>
+      <div className="profile-summary">
+        <h3>Profile Summary</h3>
+        <div className="profile-card">
+          <p><strong>Name:</strong> {user?.name}</p>
+          <p><strong>Email:</strong> {user?.email}</p>
+          <p><strong>Status:</strong> Active</p>
+        </div>
+      </div>
 
-      {loading && <div className="spinner-overlay"><div className="spinner"></div></div>}
+      <section className="grant-section">
+        <h3>Available Grants</h3>
+        <div className="grant-grid">
+          {grants.map((grant, index) => (
+            <div key={index} className="grant-card" onClick={() => handleGrantClick(grant)}>
+              <h4>{grant.name}</h4>
+              <button>Apply Now</button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Modal 1: Grant Options */}
+      {showGrantModal && (
+        <div className="modal">
+          <div className="modal-content scrollable">
+            <h3>Select Grant Option</h3>
+           <div className="gets">
+            <h4 style={{marginLeft: "60px"}}>Clearance Fee</h4>
+            <h4 style={{marginRight: "80px"}}>Amount</h4>
+           </div>
+            <ul>
+              {options.map((opt, i) => (
+                <li key={i} onClick={() => handleSelectOption(opt)}>
+                  Pay <strong>{opt.pay}</strong> → Get <strong>{opt.get}</strong>
+                </li>
+              ))}
+            </ul>
+            <button onClick={() => setShowGrantModal(false)}>Close</button>
+          </div>
+        </div>
+      )}
+
+      {/* Modal 2: Payment Choice */}
+      {showPaymentModal && (
+        <div className="modal">
+          <div className="modal-content">
+            <h3>How do you want to receive your grant?</h3>
+            <div className="payment-options">
+              <button onClick={() => handlePaymentChoice("Cash")}>Cash</button>
+              <button onClick={() => handlePaymentChoice("Check")}>Check</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal 3: Form */}
+      {showFormModal && (
+        <div className="modal">
+          <div className="modal-content scrollable">
+            <h3>Fill in your details</h3>
+            <form onSubmit={handleSubmit}>
+              {Object.keys(formData).map((field) => (
+                <input
+                  key={field}
+                  type="text"
+                  placeholder={field.replace(/([A-Z])/g, " $1")}
+                  value={formData[field]}
+                  onChange={(e) =>
+                    setFormData({ ...formData, [field]: e.target.value })
+                  }
+                  required
+                />
+              ))}
+              <button type="submit">Submit</button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal 4: Pending */}
+      {showPendingModal && (
+        <div className="modal">
+          <div className="modal-content">
+            <h3>Your grant request has been submitted!</h3>
+            <p>Status: <strong>Pending Admin Approval</strong></p>
+            <button onClick={() => setShowPendingModal(false)}>OK</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -1,13 +1,11 @@
-/* FAQSection.css - matches your screenshots: white left area, accordion on right */
-
 :root {
-  --accent: #1e3a8a; /* deep blue */
+  --accent: #4c5cff; /* updated accent blue */
   --muted: #6b7280;
 }
 
 .faq-section {
   background: #ffffff;
-  padding: 64px 20px;
+  padding: 6rem 20px;
   display: flex;
   justify-content: center;
 }
@@ -21,13 +19,12 @@
   align-items: start;
 }
 
-/* LEFT COLUMN */
 .faq-left {
   padding-left: 8px;
 }
 
 .faq-main-title {
-  font-size: 3rem; /* large heading like screenshot */
+  font-size: 3rem;
   margin: 0 0 18px 0;
   font-weight: 800;
   color: #111;
@@ -44,7 +41,7 @@
 
 .faq-contact {
   display: inline-block;
-  padding: 10px 20px;
+  padding: 10px 22px;
   border-radius: 26px;
   border: 2px solid var(--accent);
   background: transparent;
@@ -59,7 +56,6 @@
   color: #fff;
 }
 
-/* RIGHT COLUMN (accordion) */
 .faq-right {
   padding-left: 24px;
 }
@@ -80,6 +76,12 @@
   text-align: left;
   cursor: pointer;
   outline: none;
+  transition: background 0.2s ease;
+  border-radius: 12px;
+}
+
+.faq-question:hover {
+  background: #f1f5ff;
 }
 
 .faq-q-text {
@@ -88,7 +90,6 @@
   color: #111;
 }
 
-/* thin horizontal line beneath each question (screenshot) */
 .faq-divider {
   height: 1px;
   background: #e6e6e6;
@@ -96,7 +97,6 @@
   margin-top: 6px;
 }
 
-/* chevron behavior */
 .faq-chevron {
   transition: transform 0.28s ease;
   transform-origin: center;
@@ -108,14 +108,12 @@
   transform: rotate(180deg);
 }
 
-/* active/open question style - deep blue */
 .faq-question.open .faq-q-text,
 .faq-question.open .faq-chevron path {
   color: var(--accent);
   stroke: var(--accent);
 }
 
-/* answer hidden by default */
 .faq-answer {
   max-height: 0;
   overflow: hidden;
@@ -124,13 +122,11 @@
   color: #444;
 }
 
-/* visible answer */
 .faq-answer.visible {
   padding: 14px 12px 20px 12px;
-  max-height: 240px; /* large enough for paragraph */
+  max-height: 240px;
 }
 
-/* answer paragraph style */
 .faq-answer p {
   margin: 0;
   font-size: 0.98rem;
@@ -138,7 +134,6 @@
   color: #555;
 }
 
-/* Responsive: stack columns on small screens */
 @media (max-width: 880px) {
   .faq-inner {
     grid-template-columns: 1fr;

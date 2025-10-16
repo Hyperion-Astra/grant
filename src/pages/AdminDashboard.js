@@ -5,6 +5,8 @@ import {
   FiFileText,
   FiGrid,
   FiLogOut,
+  FiCheckCircle,
+  FiXCircle,
   FiMenu,
   FiX,
 } from "react-icons/fi";
@@ -13,6 +15,8 @@ import {
   collection,
   getDocs,
   addDoc,
+  updateDoc,
+  doc,
   serverTimestamp,
 } from "firebase/firestore";
 import { createUserWithEmailAndPassword, signOut } from "firebase/auth";
@@ -21,12 +25,12 @@ const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState("overview");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [loading, setLoading] = useState(false);
-  const [grants, setGrants] = useState([]);
   const [users, setUsers] = useState([]);
+  const [grants, setGrants] = useState([]);
   const [newUser, setNewUser] = useState({ name: "", email: "", password: "" });
   const [message, setMessage] = useState("");
 
-  // Fetch users and grants (placeholder collections)
+  // Fetch users and grants
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
@@ -44,12 +48,11 @@ const AdminDashboard = () => {
     fetchData();
   }, []);
 
-  // Register a new user
+  // Register new user
   const handleRegister = async (e) => {
     e.preventDefault();
     setLoading(true);
     setMessage("");
-
     try {
       const userCredential = await createUserWithEmailAndPassword(
         auth,
@@ -57,7 +60,6 @@ const AdminDashboard = () => {
         newUser.password
       );
       const user = userCredential.user;
-
       await addDoc(collection(db, "users"), {
         uid: user.uid,
         name: newUser.name,
@@ -65,7 +67,6 @@ const AdminDashboard = () => {
         role: "client",
         createdAt: serverTimestamp(),
       });
-
       setMessage("✅ User registered successfully!");
       setNewUser({ name: "", email: "", password: "" });
     } catch (error) {
@@ -76,6 +77,19 @@ const AdminDashboard = () => {
     }
   };
 
+  // Approve or reject grants
+  const updateGrantStatus = async (id, status) => {
+    try {
+      await updateDoc(doc(db, "grants", id), { status });
+      setGrants((prev) =>
+        prev.map((g) => (g.id === id ? { ...g, status } : g))
+      );
+    } catch (error) {
+      console.error("Error updating status:", error);
+    }
+  };
+
+  // Logout
   const handleLogout = async () => {
     await signOut(auth);
     window.location.href = "/login";
@@ -188,8 +202,10 @@ const AdminDashboard = () => {
               <thead>
                 <tr>
                   <th>Applicant</th>
+                  <th>Grant Type</th>
                   <th>Amount</th>
                   <th>Status</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -197,13 +213,38 @@ const AdminDashboard = () => {
                   grants.map((g) => (
                     <tr key={g.id}>
                       <td>{g.name || "Unknown"}</td>
+                      <td>{g.type || "N/A"}</td>
                       <td>{g.amount || "N/A"}</td>
-                      <td>{g.status || "pending"}</td>
+                      <td
+                        className={`status ${
+                          g.status === "approved"
+                            ? "approved"
+                            : g.status === "rejected"
+                            ? "rejected"
+                            : "pending"
+                        }`}
+                      >
+                        {g.status || "pending"}
+                      </td>
+                      <td>
+                        <button
+                          className="approve-btn"
+                          onClick={() => updateGrantStatus(g.id, "approved")}
+                        >
+                          <FiCheckCircle /> Approve
+                        </button>
+                        <button
+                          className="reject-btn"
+                          onClick={() => updateGrantStatus(g.id, "rejected")}
+                        >
+                          <FiXCircle /> Reject
+                        </button>
+                      </td>
                     </tr>
                   ))
                 ) : (
                   <tr>
-                    <td colSpan="3">No grants found.</td>
+                    <td colSpan="5">No grant requests found.</td>
                   </tr>
                 )}
               </tbody>

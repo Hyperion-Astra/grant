@@ -1,16 +1,19 @@
 import React from "react";
 import "./HeroSection.css";
 import heroImage from "../assets/first.webp";
+import { Link } from "react-router-dom";
 
 function HeroSection() {
   return (
     <section className="hero">
       <div className="hero-container">
-        <div className="hero-image">
+        {/* Hero Image */}
+        <div className="hero-image" data-aos="fade-right" data-aos-duration="1000">
           <img src={heroImage} alt="Global meeting" />
         </div>
 
-        <div className="hero-content">
+        {/* Hero Content */}
+        <div className="hero-content" data-aos="fade-left" data-aos-duration="1000">
           <h1>
             Empowering <br /> Communities <br /> Through{" "}
             <span className="highlight">Global Grants</span>
@@ -23,8 +26,12 @@ function HeroSection() {
           </p>
 
           <div className="hero-buttons">
-            <button className="primary-btn">Learn More</button>
+            <Link to="/grants" data-aos="fade-right" data-aos-delay="100">
+                <button className="primary-btn">Learn More</button>
+            </Link>
+            <Link to="/login" data-aos="fade-right" data-aos-delay="100">
             <button className="outline-btn">Apply Now</button>
+            </Link>
           </div>
         </div>
       </div>

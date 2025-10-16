@@ -1,17 +1,56 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth, db } from "../firebase";
+import { collection, query, where, getDocs } from "firebase/firestore";
 import "./Auth.css";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    // Placeholder for authentication logic
-    console.log("Login:", { email, password });
-    navigate("/dashboard"); // Redirect after successful login
+    setError("");
+
+    try {
+      // Authenticate user
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+      const user = userCredential.user;
+
+      // Check if user exists in Firestore
+      const usersRef = collection(db, "users");
+      const q = query(usersRef, where("uid", "==", user.uid));
+      const snapshot = await getDocs(q);
+
+      if (!snapshot.empty) {
+        const userData = snapshot.docs[0].data();
+
+        // Redirect based on role
+        if (userData.role === "admin") {
+          navigate("/admin");
+        } else {
+          navigate("/dashboard");
+        }
+      } else {
+        setError("No such user found in database.");
+      }
+    } catch (err) {
+      console.error("Login error:", err);
+      if (err.code === "auth/user-not-found") {
+        setError("No user found with this email.");
+      } else if (err.code === "auth/wrong-password") {
+        setError("Incorrect password. Try again.");
+      } else {
+        setError("Login failed. Please check your credentials.");
+      }
+    }
   };
 
   return (
@@ -42,6 +81,8 @@ const Login = () => {
               required
             />
           </div>
+
+          {error && <p className="error-message">{error}</p>}
 
           <button type="submit" className="auth-btn">
             Login
