@@ -1,12 +1,9 @@
-/* ===== General Page Layout ===== */
 .grants-page {
   background-color: #ffffff;
   color: #0a0a0a;
   font-family: "Poppins", sans-serif;
   padding-top: 80px;
 }
-
-/* ===== Section 1: Text + Image ===== */
 .grants-section {
   display: flex;
   align-items: center;
@@ -23,7 +20,7 @@
 
 .grants-text h2 {
   font-size: 2.2rem;
-  color: #002b5c; /* Deep blue accent */
+  color: #002b5c;
   font-weight: 700;
   margin-bottom: 1rem;
 }
@@ -41,7 +38,6 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* ===== Section 2: Info Flex (Text + Text) ===== */
 .grants-info {
   display: flex;
   flex-wrap: wrap;
@@ -78,7 +74,6 @@
   line-height: 1.6;
 }
 
-/* ===== Section 3: Grant Cards ===== */
 .grants-grid-section {
   padding: 100px 5%;
   text-align: center;
@@ -162,7 +157,6 @@
   transform: translateY(-2px);
 }
 
-/* ===== Responsive ===== */
 @media (max-width: 768px) {
   .grants-section {
     flex-direction: column;

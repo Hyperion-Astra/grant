@@ -5,7 +5,7 @@ import grantImg from "../assets/grant-page1.webp";
 import img1 from "../assets/grant1.webp";
 import img2 from "../assets/grant2.webp";
 import img3 from "../assets/grant3.webp";
-import img4 from "../assets/grant4.jfif"; // new card images
+import img4 from "../assets/grant4.jfif";
 import img5 from "../assets/grant5.jfif";
 import img6 from "../assets/grant6.jfif";
 
@@ -52,7 +52,6 @@ function Grants() {
   return (
     <div>
       <div className="grants-page">
-      {/* Section 1: Text + Image */}
       <section className="grants-section">
         <div className="grants-text">
           <h2>Empowering Change Through Grants</h2>
@@ -67,7 +66,6 @@ function Grants() {
         </div>
       </section>
 
-      {/* Section 2: Two text blocks */}
       <section className="grants-info">
         <div className="info-box">
           <h3>Who We Support</h3>
@@ -85,7 +83,6 @@ function Grants() {
         </div>
       </section>
 
-      {/* Section 3: Grants Cards (with extra cards) */}
       <section className="grants-grid-section">
         <div className="grants-header">
           <h2>

@@ -1,5 +1,5 @@
 :root {
-  --accent: #4c5cff; /* updated accent blue */
+  --accent: #4c5cff; 
   --muted: #6b7280;
 }
 
@@ -14,7 +14,7 @@
   max-width: 1100px;
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr 1fr; /* left / right */
+  grid-template-columns: 1fr 1fr; 
   gap: 40px;
   align-items: start;
 }

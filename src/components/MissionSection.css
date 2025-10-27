@@ -72,12 +72,10 @@
   color: #555;
 }
 
-/* Reverse layout for alternating sections */
 .reverse-layout {
   flex-direction: row-reverse;
 }
 
-/* Responsive */
 @media (max-width: 900px) {
   .mission-container {
     flex-direction: column;

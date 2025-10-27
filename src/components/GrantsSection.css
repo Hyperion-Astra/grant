@@ -5,7 +5,7 @@
   text-align: center;
   width: 100%;
   max-width: 100vw;
-  overflow-x: hidden; /* Prevent side overflow */
+  overflow-x: hidden;
   box-sizing: border-box;
 }
 
@@ -95,7 +95,6 @@
   cursor: pointer;
 }
 
-/* Medium screens */
 @media (max-width: 900px) {
   .grants-header h2 {
     font-size: 1.8rem;
@@ -110,7 +109,6 @@
   }
 }
 
-/* Small screens */
 @media (max-width: 600px) {
   .grants-section {
     padding: 4rem 1rem;
@@ -157,7 +155,6 @@
   }
 }
 
-/* Extra small screens */
 @media (max-width: 400px) {
   .grants-header h2 {
     font-size: 1.25rem;

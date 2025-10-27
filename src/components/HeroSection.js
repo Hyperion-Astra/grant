@@ -7,12 +7,10 @@ function HeroSection() {
   return (
     <section className="hero">
       <div className="hero-container">
-        {/* Hero Image */}
         <div className="hero-image" data-aos="fade-right" data-aos-duration="1000">
           <img src={heroImage} alt="Global meeting" />
         </div>
 
-        {/* Hero Content */}
         <div className="hero-content" data-aos="fade-left" data-aos-duration="1000">
           <h1>
             Empowering <br /> Communities <br /> Through{" "}

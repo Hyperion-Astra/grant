@@ -13,7 +13,6 @@ const MissionSection = () => {
   return (
     <section className="mission-section" ref={ref}>
       <div className="mission-container">
-        {/* Image */}
         <div
           className="mission-image"
           data-aos="fade-right"
@@ -22,7 +21,6 @@ const MissionSection = () => {
           <img src={missionImg} alt="Global Relief Mission" />
         </div>
 
-        {/* Content */}
         <div
           className="mission-content"
           data-aos="fade-left"

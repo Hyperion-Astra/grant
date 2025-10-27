@@ -13,7 +13,6 @@ const About = () => {
   return (
     <div>
       <div style={{ backgroundColor: "#fff" }}>
-      {/* FIRST SECTION (Mission) */}
       <section className="mission-section" ref={ref} style={{ background: "#fff" }}>
         <div className="mission-container">
           <div className="mission-image">
@@ -52,7 +51,6 @@ const About = () => {
         </div>
       </section>
 
-      {/* SECOND SECTION (Vision) */}
       <section
         className="mission-section"
         style={{ background: "#fff", paddingTop: "60px" }}

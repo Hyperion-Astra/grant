@@ -1,13 +1,12 @@
 import React from "react";
 import "./Contact.css";
 import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
-import bannerImage from "../assets/grant-page1.webp"; // replace with your image
+import bannerImage from "../assets/grant-page1.webp";
 
 const Contact = () => {
   return (
     <div>
       <div className="contact-page">
-      {/* Banner Section */}
       <section
         className="contact-banner"
         style={{ backgroundImage: `url(${bannerImage})` }}
@@ -21,7 +20,6 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Contact Info Cards */}
       <section className="contact-cards">
         <div className="contact-card">
           <FaEnvelope className="contact-icon" />

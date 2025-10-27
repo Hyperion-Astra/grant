@@ -14,7 +14,6 @@ const Register = () => {
 
   const handleRegister = (e) => {
     e.preventDefault();
-    // Placeholder: connect this later to Firebase or your backend
     console.log("Registration submitted:", formData);
   };
 

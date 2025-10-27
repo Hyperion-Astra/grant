@@ -118,7 +118,6 @@ const ClientDashboard = () => {
         </div>
       </section>
 
-      {/* Modal 1: Grant Options */}
       {showGrantModal && (
         <div className="modal">
           <div className="modal-content scrollable">
@@ -139,7 +138,6 @@ const ClientDashboard = () => {
         </div>
       )}
 
-      {/* Modal 2: Payment Choice */}
       {showPaymentModal && (
         <div className="modal">
           <div className="modal-content">
@@ -152,7 +150,6 @@ const ClientDashboard = () => {
         </div>
       )}
 
-      {/* Modal 3: Form */}
       {showFormModal && (
         <div className="modal">
           <div className="modal-content scrollable">
@@ -176,7 +173,6 @@ const ClientDashboard = () => {
         </div>
       )}
 
-      {/* Modal 4: Pending */}
       {showPendingModal && (
         <div className="modal">
           <div className="modal-content">

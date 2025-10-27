@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react"; // add useEffect
+import React, { useState, useEffect } from "react"; 
 import { Link } from "react-router-dom";
 import "./Navbar.css";
 import { Menu, X } from "lucide-react";
